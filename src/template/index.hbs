@@ -1,2 +1,44 @@
-<h1 class="chatTitle">Chat por Websocket</h1>
-{{> chat}}
+<div class="header">
+    <div class="container">
+        <h1>🛍️ Products App</h1>
+    </div>
+</div>
+
+<div class="container">
+    <div class="nav">
+        <a href="/">📋 Vista Estática</a>
+        <a href="/realtimeproducts">⚡ Tiempo Real</a>
+    </div>
+    
+    <h2>📋 Lista de Productos (Vista Estática)</h2>
+    <p>Esta vista muestra los productos sin actualizaciones automáticas.</p>
+
+    {{#if products.length}}
+        <div class="products-grid">
+            {{#each products}}
+                <div class="product-card">
+                    <h3 class="product-title">{{this.title}}</h3>
+                    <p class="product-description">{{this.description}}</p>
+                    <div class="product-price">${{this.price}}</div>
+                    <div class="product-details">
+                        <span class="product-category">{{this.category}}</span>
+                        <span class="product-stock">Stock: {{this.stock}}</span>
+                    </div>
+                    <div class="product-details">
+                        <small>Código: {{this.code}}</small>
+                        <small>Status: {{#if this.status}}✅ Activo{{else}}❌ Inactivo{{/if}}</small>
+                    </div>
+                </div>
+            {{/each}}
+        </div>
+    {{else}}
+        <div class="no-products">
+            <h3>😔 No hay productos disponibles</h3>
+            <p>Agrega algunos productos para verlos aquí.</p>
+        </div>
+    {{/if}}
+
+    <div style="text-align: center; margin-top: 30px;">
+        <p><strong>Total de productos:</strong> {{products.length}}</p>
+    </div>
+</div>

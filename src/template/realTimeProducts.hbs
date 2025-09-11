@@ -1,0 +1,56 @@
+<div class="header">
+    <div class="container">
+        <h1>🛍️ Products App</h1>
+    </div>
+</div>
+
+<div class="container">
+    <div class="nav">
+        <a href="/">📋 Vista Estática</a>
+        <a href="/realtimeproducts">⚡ Tiempo Real</a>
+    </div>
+    
+    <h2>⚡ Productos en Tiempo Real</h2>
+    <p>Esta vista se actualiza automáticamente cuando se agregan o eliminan productos.</p>
+
+    <div class="form-container">
+        <h3>➕ Agregar Nuevo Producto</h3>
+        <form id="product-form">
+            <div class="form-group">
+                <label for="title">Título:</label>
+                <input type="text" id="title" name="title" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Descripción:</label>
+                <input type="text" id="description" name="description" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="price">Precio:</label>
+                <input type="number" id="price" name="price" step="0.01" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="code">Código:</label>
+                <input type="text" id="code" name="code" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="stock">Stock:</label>
+                <input type="number" id="stock" name="stock" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="category">Categoría:</label>
+                <input type="text" id="category" name="category" required>
+            </div>
+            
+            <button type="submit" class="btn">Agregar Producto</button>
+        </form>
+    </div>
+
+    <div id="products-container">
+        <!-- Los productos se cargarán aquí via JavaScript -->
+    </div>
+</div>

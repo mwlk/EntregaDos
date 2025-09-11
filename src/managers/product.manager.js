@@ -101,6 +101,7 @@ class ProductManager {
           );
         }
       }
+
       products[index] = { ...products[index], ...updateData };
       await this.#writeFile(products);
       return products[index];
@@ -109,6 +110,7 @@ class ProductManager {
       throw error;
     }
   }
+
   async deleteProduct(id) {
     try {
       const products = await this.#readFile();

@@ -1,1 +1,58 @@
-[]
+[
+    {
+    "id": "7b27d21e-3e6b-4470-b329-ce76a7102fb0",
+    "title": "iPad Pro 12.9",
+    "description": "Tablet Apple con chip M2 y pantalla Liquid Retina",
+    "code": "IPADPRO129",
+    "price": 1099.99,
+    "status": true,
+    "stock": 12,
+    "category": "Tablets",
+    "thumbnails": [
+      "ipad_pro_1.jpg",
+      "ipad_pro_2.jpg"
+    ]
+  },
+  {
+    "id": "5e688a6c-4bf6-4d73-864e-74d117fd9038",
+    "title": "Apple Watch Series 9",
+    "description": "Smartwatch con GPS y monitoreo de salud",
+    "code": "APPLEWATCHS9",
+    "price": 399.99,
+    "status": true,
+    "stock": 20,
+    "category": "Wearables",
+    "thumbnails": [
+      "apple_watch_s9.jpg"
+    ]
+  },
+  {
+    "id": "b03e86f7-4682-4c27-b24e-d72461866fc6",
+    "title": "PlayStation 5",
+    "description": "Consola de videojuegos de última generación",
+    "code": "PS5CONSOLE",
+    "price": 499.99,
+    "status": true,
+    "stock": 5,
+    "category": "Gaming",
+    "thumbnails": [
+      "ps5_1.jpg",
+      "ps5_2.jpg",
+      "ps5_3.jpg"
+    ]
+  },
+  {
+    "id": "a4b26fdb-e901-419e-a03e-35c70c58fa51",
+    "title": "ASUS ROG Strix G15",
+    "description": "Laptop gaming con RTX 4060 y AMD Ryzen 7",
+    "code": "ASUSROG15",
+    "price": 1299.99,
+    "status": true,
+    "stock": 8,
+    "category": "Laptops",
+    "thumbnails": [
+      "asus_rog_1.jpg",
+      "asus_rog_2.jpg"
+    ]
+  }
+]
