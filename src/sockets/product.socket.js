@@ -1,17 +1,13 @@
 const { productManager } = require("../managers");
 
 const handleProductEvents = (socket, io) => {
-  // Agregar producto
   socket.on("add-product", async (productData) => {
     try {
-      console.log("Agregando producto:", productData);
       await productManager.addProduct(productData);
       const products = await productManager.getProducts();
 
-      // Emitir a todos los clientes conectados
       io.emit("products-updated", products);
 
-      // Confirmar al cliente que envió
       socket.emit("product-added", { success: true });
     } catch (error) {
       console.error("Error al agregar producto:", error);
@@ -19,17 +15,14 @@ const handleProductEvents = (socket, io) => {
     }
   });
 
-  // Eliminar producto
   socket.on("delete-product", async (productId) => {
     try {
-      console.log("Eliminando producto:", productId);
       await productManager.deleteProduct(productId);
 
       const products = await productManager.getProducts();
 
       io.emit("products-updated", products);
 
-      // Confirmar al cliente que envió
       socket.emit("product-deleted", { success: true });
     } catch (error) {
       console.error("Error al eliminar producto:", error);
@@ -37,7 +30,6 @@ const handleProductEvents = (socket, io) => {
     }
   });
 
-  // Obtener productos (para sincronización inicial)
   socket.on("get-products", async () => {
     try {
       const products = await productManager.getProducts();
