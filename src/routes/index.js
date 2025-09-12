@@ -1,5 +1,5 @@
 const express = require("express");
-const productRoutes = require("./products.routes");
+const productRoutes = require("./views.routes");
 const apiRoutes = require("./api.routes");
 
 const router = express.Router();
