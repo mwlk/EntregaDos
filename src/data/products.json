@@ -8,7 +8,9 @@
     "status": true,
     "stock": 20,
     "category": "Wearables",
-    "thumbnails": ["apple_watch_s9.jpg"]
+    "thumbnails": [
+      "apple_watch_s9.jpg"
+    ]
   },
   {
     "id": "b03e86f7-4682-4c27-b24e-d72461866fc6",
@@ -19,7 +21,11 @@
     "status": true,
     "stock": 5,
     "category": "Gaming",
-    "thumbnails": ["ps5_1.jpg", "ps5_2.jpg", "ps5_3.jpg"]
+    "thumbnails": [
+      "ps5_1.jpg",
+      "ps5_2.jpg",
+      "ps5_3.jpg"
+    ]
   },
   {
     "id": "a4b26fdb-e901-419e-a03e-35c70c58fa51",
@@ -30,17 +36,9 @@
     "status": true,
     "stock": 8,
     "category": "Laptops",
-    "thumbnails": ["asus_rog_1.jpg", "asus_rog_2.jpg"]
-  },
-  {
-    "id": "5a1c9499-5f03-4f97-9d2e-4b2aff66e929",
-    "title": "jklhkj",
-    "description": "jkhkjhk",
-    "code": "JKHKJH",
-    "price": 869,
-    "status": false,
-    "stock": 6876,
-    "category": "7868",
-    "thumbnails": []
+    "thumbnails": [
+      "asus_rog_1.jpg",
+      "asus_rog_2.jpg"
+    ]
   }
 ]
