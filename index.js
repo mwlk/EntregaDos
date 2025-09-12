@@ -1,17 +1,17 @@
 const http = require("http");
 const { Server } = require("socket.io");
-const server = require("./src/server");
+const app = require("./src/app");
 const configs = require("./src/configs/config");
 const configureSocket = require("./src/sockets");
 
 const PORT = configs.PORT;
 
-const appServer = http.createServer(server);
+const appServer = http.createServer(app);
 
 const io = new Server(appServer);
 configureSocket(io);
 
-server.set("io", io);
+app.set("io", io);
 
 appServer.listen(PORT, () => {
   console.info(`🚀 Servidor corriendo en puerto: ${PORT}`);
