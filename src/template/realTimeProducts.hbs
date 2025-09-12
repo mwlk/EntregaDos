@@ -1,20 +1,24 @@
 <!-- Connection Status -->
 <div id="connection-status" class="connection-status disconnected">
-  <i class="bi bi-wifi-off"></i> Conectando...
+  <i class="bi bi-wifi-off"></i>
+  Conectando...
 </div>
 
 <!-- Navbar -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <i class="bi bi-shop"></i> Products App
+      <i class="bi bi-shop"></i>
+      Products App
     </a>
     <div class="navbar-nav ms-auto">
       <a class="nav-link" href="/">
-        <i class="bi bi-list-ul"></i> Vista Estática
+        <i class="bi bi-list-ul"></i>
+        Vista Estática
       </a>
       <a class="nav-link active" href="/realtimeproducts">
-        <i class="bi bi-lightning"></i> Tiempo Real
+        <i class="bi bi-lightning"></i>
+        Tiempo Real
       </a>
     </div>
   </div>
@@ -25,9 +29,11 @@
   <div class="row mb-4">
     <div class="col">
       <h1 class="display-5">
-        <i class="bi bi-lightning text-warning"></i> Productos en Tiempo Real
+        <i class="bi bi-lightning text-warning"></i>
+        Productos en Tiempo Real
       </h1>
-      <p class="lead text-muted">Se actualiza automáticamente al agregar o eliminar productos</p>
+      <p class="lead text-muted">Se actualiza automáticamente al agregar o
+        eliminar productos</p>
     </div>
   </div>
 
@@ -37,7 +43,8 @@
       <div class="card">
         <div class="card-header">
           <h5 class="mb-0">
-            <i class="bi bi-plus-circle"></i> Agregar Nuevo Producto
+            <i class="bi bi-plus-circle"></i>
+            Agregar Nuevo Producto
           </h5>
         </div>
         <div class="card-body">
@@ -45,55 +52,107 @@
             <div class="row">
               <div class="col-md-6 mb-3">
                 <label for="title" class="form-label">Título *</label>
-                <input type="text" class="form-control" id="title" name="title" required>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="title"
+                  name="title"
+                  required
+                />
               </div>
               <div class="col-md-6 mb-3">
                 <label for="code" class="form-label">Código *</label>
-                <input type="text" class="form-control" id="code" name="code" required>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="code"
+                  name="code"
+                  required
+                />
               </div>
             </div>
-            
+
             <div class="mb-3">
               <label for="description" class="form-label">Descripción *</label>
-              <textarea class="form-control" id="description" name="description" rows="2" required></textarea>
+              <textarea
+                class="form-control"
+                id="description"
+                name="description"
+                rows="2"
+                required
+              ></textarea>
             </div>
-            
+
             <div class="row">
               <div class="col-md-4 mb-3">
                 <label for="price" class="form-label">Precio *</label>
                 <div class="input-group">
                   <span class="input-group-text">$</span>
-                  <input type="number" class="form-control" id="price" name="price" step="0.01" min="0" required>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="price"
+                    name="price"
+                    step="0.01"
+                    min="0"
+                    required
+                  />
                 </div>
               </div>
               <div class="col-md-4 mb-3">
                 <label for="stock" class="form-label">Stock *</label>
-                <input type="number" class="form-control" id="stock" name="stock" min="0" required>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="stock"
+                  name="stock"
+                  min="0"
+                  required
+                />
               </div>
               <div class="col-md-4 mb-3">
                 <label for="category" class="form-label">Categoría *</label>
-                <input type="text" class="form-control" id="category" name="category" required>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="category"
+                  name="category"
+                  required
+                />
               </div>
             </div>
-            
+
             <div class="mb-3">
               <label for="thumbnails" class="form-label">URLs de Imágenes</label>
-              <textarea class="form-control" id="thumbnails" name="thumbnails" rows="2" 
-                        placeholder="Una URL por línea (opcional)"></textarea>
-              <div class="form-text">Ingresa las URLs de las imágenes, una por línea</div>
+              <textarea
+                class="form-control"
+                id="thumbnails"
+                name="thumbnails"
+                rows="2"
+                placeholder="Una URL por línea (opcional)"
+              ></textarea>
+              <div class="form-text">Ingresa las URLs de las imágenes, una por
+                línea</div>
             </div>
-            
+
             <div class="mb-3">
               <div class="form-check">
-                <input class="form-check-input" type="checkbox" id="status" name="status" checked>
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="status"
+                  name="status"
+                  checked
+                />
                 <label class="form-check-label" for="status">
                   Producto activo
                 </label>
               </div>
             </div>
-            
+
             <button type="submit" class="btn btn-primary" id="submit-btn">
-              <i class="bi bi-plus-lg"></i> Agregar Producto
+              <i class="bi bi-plus-lg"></i>
+              Agregar Producto
             </button>
           </form>
         </div>
@@ -108,15 +167,22 @@
         <h3>Lista de Productos</h3>
         <span class="badge bg-secondary" id="products-count">0 productos</span>
       </div>
-      
+
       <div id="products-container">
-        <!-- Los productos se cargarán aquí -->
-        <div class="text-center py-5">
-          <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Cargando...</span>
+        {{#if products}}
+          <div class="row">
+            {{#each products}}
+              <!-- Cards de productos con datos reales desde Handlebars -->
+            {{/each}}
           </div>
-          <p class="mt-2 text-muted">Cargando productos...</p>
-        </div>
+        {{else}}
+          <div class="text-center py-5" id="no-products">
+            <i class="bi bi-box-seam text-muted" style="font-size: 4rem;"></i>
+            <h4 class="text-muted mt-3">No hay productos disponibles</h4>
+            <p class="text-muted">Agrega tu primer producto usando el formulario
+              de arriba</p>
+          </div>
+        {{/if}}
       </div>
     </div>
   </div>
