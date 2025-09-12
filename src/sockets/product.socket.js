@@ -23,9 +23,10 @@ const handleProductEvents = (socket, io) => {
   socket.on("delete-product", async (productId) => {
     try {
       console.log("Eliminando producto:", productId);
-      const products = await productManager.deleteProduct(productId);
+      await productManager.deleteProduct(productId);
 
-      // Emitir a todos los clientes conectados
+      const products = await productManager.getProducts();
+
       io.emit("products-updated", products);
 
       // Confirmar al cliente que envió
