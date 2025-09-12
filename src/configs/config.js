@@ -16,6 +16,22 @@ function setUpHandlebars(app) {
       extname: HBS_EXTENSION,
       defaultLayout: DEFAULT_LAYOUT,
       partialsDir: path.join(__dirname, "..", "template", "partials"),
+      helpers: {
+        gt: function (a, b) {
+          return a > b;
+        },
+
+        eq: function (a, b) {
+          return a === b;
+        },
+
+        currency: function (amount) {
+          return new Intl.NumberFormat("es-AR", {
+            style: "currency",
+            currency: "ARS",
+          }).format(amount);
+        },
+      },
     })
   );
 
