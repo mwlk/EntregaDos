@@ -47,9 +47,6 @@ class ProductManager {
       products.push(newProduct);
       await this.#writeFile(products);
 
-      console.log(
-        `Producto agregado exitosamente: ${newProduct.title} (ID: ${newProduct.id})`
-      );
       return newProduct;
     } catch (error) {
       console.error(`Error al agregar producto: ${error.message}`);

@@ -10,7 +10,6 @@ if (window.location.pathname === "/realtimeproducts") {
 
   socket.on("connect", () => {
     isConnected = true;
-    console.log("✅ Conectado al servidor");
     showNotification("Conectado al servidor", "success");
     updateConnectionStatus(true);
 
@@ -19,25 +18,21 @@ if (window.location.pathname === "/realtimeproducts") {
 
   socket.on("disconnect", () => {
     isConnected = false;
-    console.log("❌ Desconectado del servidor");
     showNotification("Desconectado del servidor", "warning");
     updateConnectionStatus(false);
   });
 
   socket.on("products-updated", (products) => {
-    console.log("📦 Productos actualizados:", products);
     updateProductsList(products);
     updateProductsCount(products.length);
   });
 
   socket.on("product-added", (data) => {
-    console.log("✅ Producto agregado exitosamente");
     showNotification("Producto agregado exitosamente", "success");
     if (productForm) productForm.reset();
   });
 
   socket.on("product-deleted", (data) => {
-    console.log("🗑️ Producto eliminado exitosamente");
     showNotification("Producto eliminado exitosamente", "success");
   });
 
@@ -69,8 +64,6 @@ if (window.location.pathname === "/realtimeproducts") {
       thumbnails: [],
     };
 
-    console.log(`status: ${formData.status}, formdata: ${formData}`);
-
     if (
       !formData.title ||
       !formData.description ||
@@ -89,7 +82,6 @@ if (window.location.pathname === "/realtimeproducts") {
       return;
     }
 
-    console.log("📤 Enviando producto:", formData);
     socket.emit("add-product", formData);
   }
 
@@ -175,7 +167,6 @@ if (window.location.pathname === "/realtimeproducts") {
       cancelButtonText: "Cancelar",
     }).then((result) => {
       if (result.isConfirmed) {
-        console.log("🗑️ Eliminando producto:", productId);
         socket.emit("delete-product", productId);
       }
     });

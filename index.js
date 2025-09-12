@@ -14,9 +14,9 @@ configureSocket(io);
 server.set("io", io);
 
 appServer.listen(PORT, () => {
-  console.log(`🚀 Servidor corriendo en puerto: ${PORT}`);
-  console.log(`📄 Vista estática: http://localhost:${PORT}/`);
-  console.log(
+  console.info(`🚀 Servidor corriendo en puerto: ${PORT}`);
+  console.info(`📄 Vista estática: http://localhost:${PORT}/`);
+  console.info(
     `⚡ Vista en tiempo real: http://localhost:${PORT}/realtimeproducts`
   );
 });

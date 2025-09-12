@@ -5,7 +5,6 @@ const router = express.Router();
 router.get("/", async (_, res) => {
   try {
     const products = await productManager.getProducts();
-    console.log("Productos encontrados:", products);
     res.render("index", { products });
   } catch (error) {
     console.error("Error:", error);
