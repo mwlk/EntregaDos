@@ -1,6 +1,6 @@
 const fs = require("fs/promises");
 const crypto = require("crypto");
-const Product = require("../models/product.model");
+const Product = require("../entities/product.entity");
 
 class ProductManager {
   constructor(filePath) {
