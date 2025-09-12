@@ -36,7 +36,6 @@ class ProductsController {
   async getProductByIdAsync(req, res) {
     try {
       const { pid } = req.params;
-
       if (!pid || pid.trim() === "") {
         return res.status(400).json({
           status: "error",
@@ -44,7 +43,7 @@ class ProductsController {
         });
       }
 
-      const product = await productManager.getProductByIdAsync(pid);
+      const product = await productManager.getProductById(pid);
       res.status(200).json({
         status: "success",
         data: { product },
