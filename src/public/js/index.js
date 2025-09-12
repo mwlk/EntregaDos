@@ -2,23 +2,18 @@
 if (window.location.pathname === "/realtimeproducts") {
   const socket = io();
 
-  // Estado de conexión
   let isConnected = false;
 
-  // Elementos del DOM
   const productForm = document.getElementById("product-form");
   const productsContainer = document.getElementById("products-container");
-
   const productCount = document.getElementById("products-count");
 
-  // Eventos de conexión
   socket.on("connect", () => {
     isConnected = true;
     console.log("✅ Conectado al servidor");
     showNotification("Conectado al servidor", "success");
     updateConnectionStatus(true);
 
-    // Solicitar productos al conectarse
     socket.emit("get-products");
   });
 
@@ -29,7 +24,6 @@ if (window.location.pathname === "/realtimeproducts") {
     updateConnectionStatus(false);
   });
 
-  // Eventos de productos
   socket.on("products-updated", (products) => {
     console.log("📦 Productos actualizados:", products);
     updateProductsList(products);
@@ -52,12 +46,10 @@ if (window.location.pathname === "/realtimeproducts") {
     showNotification(`Error: ${error.message}`, "error");
   });
 
-  // Manejar formulario de productos
   if (productForm) {
     productForm.addEventListener("submit", handleProductSubmit);
   }
 
-  // Funciones
   function handleProductSubmit(e) {
     e.preventDefault();
 
@@ -79,7 +71,6 @@ if (window.location.pathname === "/realtimeproducts") {
 
     console.log(`status: ${formData.status}, formdata: ${formData}`);
 
-    // Validaciones básicas
     if (
       !formData.title ||
       !formData.description ||
@@ -167,7 +158,6 @@ if (window.location.pathname === "/realtimeproducts") {
     }
   }
 
-  // Función global para eliminar producto (llamada desde HTML)
   window.deleteProduct = function (productId) {
     if (!isConnected) {
       showNotification("No hay conexión con el servidor", "error");
@@ -192,7 +182,6 @@ if (window.location.pathname === "/realtimeproducts") {
   };
 }
 
-// Funciones de utilidad
 function showNotification(message, type = "info") {
   const icon =
     {
@@ -222,11 +211,7 @@ function escapeHtml(unsafe) {
     .replace(/'/g, "&#039;");
 }
 
-// Inicialización general
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("📄 Página cargada");
-
-  // Agregar indicador de conexión si estamos en tiempo real
   if (window.location.pathname === "/realtimeproducts") {
     const header = document.querySelector(".header .container");
     if (header) {
